@@ -1,5 +1,5 @@
 Version = { }
--- Version Format: YYYY-MM-DD
+-- Version Format: the release tag, e.g. 1.0
 
 local http = require('socket.http')
 local json = require('json')

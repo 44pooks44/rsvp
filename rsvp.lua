@@ -25,7 +25,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 addon.author  = 'Metra'
 addon.name    = 'rsvp'
-addon.version = '2026-12-29'
+addon.version = '1.0'
 
 Settings = require('settings')
 UI       = require('imgui')

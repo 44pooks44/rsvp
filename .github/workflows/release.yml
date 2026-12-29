@@ -1,0 +1,23 @@
+# Pushing a version tag (e.g. 1.0) publishes a release with rsvp.zip, which unzips to a folder called "rsvp".
+name: Release
+on:
+  push:
+    tags: ['*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build rsvp.zip and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch "$TAG" "https://github.com/$GH_REPO" src
+          cd src
+          grep -qF "addon.version = '$TAG'" rsvp.lua || { echo "::error::addon.version in rsvp.lua is not $TAG"; exit 1; }
+          git archive --format=zip --prefix=rsvp/ -o ../rsvp.zip HEAD -- . ':!.github' ':!.vscode'
+          gh release create "$TAG" ../rsvp.zip --title "RSVP $TAG" --verify-tag --notes-from-tag

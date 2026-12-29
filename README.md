@@ -8,8 +8,8 @@ What this fork adds:
 - 12:xx without AM/PM is read as noon.
 
 ## How to Install
-1. On the Github page click the green "Code" button, then "Download ZIP".
-2. Extract it and rename the "rsvp-main" folder to "rsvp".
+1. Download [rsvp.zip](https://github.com/44pooks44/rsvp/releases/latest/download/rsvp.zip) from the latest release.
+2. Extract it. You should end up with a folder called "rsvp".
 3. Put that "rsvp" folder in your addon folder. For Horizon it's probably something like ~/HorizonXI/Game/addons.
 
 ## Features
