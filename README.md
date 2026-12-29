@@ -1,13 +1,16 @@
 _Note: Some features such as audible notifications when the timer reaches zero or chat reporting do not meet the HorizonXI addon standards and cannot be implemented with this addon._
 
-This is an approved Horizon addon (06/26/24 addonreq-0604).
+This is an unofficial fork of [RaraProjects/rsvp](https://github.com/RaraProjects/rsvp) by Metra, based on the January 2026 version. The original is an approved Horizon addon (06/26/24 addonreq-0604). This fork has not been reviewed.
+
+What this fork adds:
+- `/rsvp import` loads timers in bulk from your clipboard.
+- Timers are saved as soon as they change, so a crash can't lose them.
+- 12:xx without AM/PM is read as noon.
 
 ## How to Install
-1. On the right side of the Github page (to the right of all the files) there is a section called "Releases".
-2. Click the release that is marked as "Latest".
-3. Inside the release there is a file called rsvp.zip. Download that. You don't need the "Source code" files.
-5. Go to your download location and extract rsvp.zip. You should end up with a folder called "rsvp".
-6. Put that "rsvp" folder in your addon folder. For Horizon it's probably something like ~/HorizonXI/Game/addons.
+1. On the Github page click the green "Code" button, then "Download ZIP".
+2. Extract it and rename the "rsvp-main" folder to "rsvp".
+3. Put that "rsvp" folder in your addon folder. For Horizon it's probably something like ~/HorizonXI/Game/addons.
 
 ## Features
 1. Local clock
@@ -17,6 +20,7 @@ This is an approved Horizon addon (06/26/24 addonreq-0604).
 5. HNM--or grouped--timers can be expanded to show the individual windows.
 7. Timers are saved to a file so they will still be there if you log out or shut down.
 8. Timers persist until you cancel them so you can see how overdue you are.
+9. Import timers in bulk from your clipboard with `/rsvp import`.
 
 ## Basic Timers
 The main portion of the addon is the timer list and timer creation screen.<br><br>
@@ -48,3 +52,15 @@ Relative timers are created {X} amount of minutes into the future from the curre
 #### Specific
 Specific timers are created by entering a specific date and time to count down to. There can be useful for HNMs or other events. Names are required for these and the time and dates need to be in the formats HH:MM:SS (AM/PM) and MM/DD/YY , respectively. The AM/PM is optional if you want to use 24-hour time. A timer preview is provided so that you can see what the addon thinks you're entering. The Sim: row is a simulation of what the timer will look like once created. Some quick buttons are available for creating timer groups for HNMs. The "10M7" buttons is for your 1-hour 10-minute windows like Fafnir (7 total windows). The "1H25" is for your 24-hour 1-hour windows like Tiamat (25 total windows). If you need to make a grouped timer with custom windows you can do that as well by expanding the "Custom Windows" drop down.
 
+## Importing Timers
+You can load timers in bulk from your clipboard. Copy one or more lines in the same format the addon uses for its save file, then run `/rsvp import` in game.
+
+Each line looks like:
+```
+name|||start|||end|||group
+```
+- `name`: the timer's label. It may contain spaces, e.g. `tia (3/25)`.
+- `start` / `end`: Unix timestamps in seconds. `end` is what the countdown targets.
+- `group`: the group name to collapse related timers under, or `@!@!@!@!@` for an ungrouped timer.
+
+Order doesn't matter, and you can mix grouped and ungrouped lines. Importing a timer whose name already exists replaces it. Lines that don't parse are skipped and counted in the summary message.

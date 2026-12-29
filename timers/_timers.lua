@@ -3,6 +3,7 @@ Timers = { }
 Timers.Timers = { }
 Timers.Sorted = { }
 Timers.Count = 0
+Timers.Dirty = false  -- Set when a timer is added or removed. The render loop then saves to file.
 
 Timers.Errors = T{
     NO_ERROR = 'No Error',
@@ -100,6 +101,7 @@ Timers.Start = function(name, minutes, group)
 
     Timers.Count = Timers.Count + 1
     sort()
+    Timers.Dirty = true
 end
 
 -- --------------------------------------------------------------------------
@@ -128,6 +130,7 @@ Timers.End = function(name)
     end
 
     sort()
+    Timers.Dirty = true
 end
 
 -- --------------------------------------------------------------------------

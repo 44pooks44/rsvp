@@ -104,3 +104,66 @@ File.Load = function()
         end
     end
 end
+
+-- ------------------------------------------------------------------------------------------------------
+-- Import timers from the clipboard. Each line uses the same format as the save file:
+--   name|||start|||end|||group   (a group of "@!@!@!@!@" means no group)
+-- A timer whose name already exists is replaced rather than duplicated.
+-- ------------------------------------------------------------------------------------------------------
+File.Import = function()
+    ---@diagnostic disable-next-line: undefined-field
+    if type(ashita.misc) ~= 'table' or type(ashita.misc.get_clipboard) ~= 'function' then
+        Ashita.Chat.Echo('Clipboard access is unavailable on this version of Ashita.')
+        return
+    end
+
+    ---@diagnostic disable-next-line: undefined-field
+    local text = ashita.misc.get_clipboard()
+
+    if not text or text == '' then
+        Ashita.Chat.Echo('The clipboard is empty. Nothing to import.')
+        return
+    end
+
+    local imported, updated, skipped = 0, 0, 0
+
+    for line in text:gmatch('[^\r\n]+') do
+        local pieces = { }
+
+        for piece in string.gmatch(line, File.Pattern) do
+            table.insert(pieces, piece)
+        end
+
+        local timerName  = pieces[1] and pieces[1]:match('^%s*(.-)%s*$')
+        local timerStart = pieces[2] and tonumber(pieces[2])
+        local timerEnd   = pieces[3] and tonumber(pieces[3])
+        local timerGroup = pieces[4] and pieces[4]:match('^%s*(.-)%s*$')
+
+        if timerGroup == '' or timerGroup == File.NO_GROUP then
+            timerGroup = nil
+        end
+
+        if timerName and timerName ~= '' and timerStart and timerEnd then
+            if Timers.Timers[timerName] then
+                Timers.End(timerName)
+                updated = updated + 1
+            else
+                imported = imported + 1
+            end
+
+            Timers.Create(timerName, timerStart, timerEnd, timerGroup)
+        else
+            skipped = skipped + 1
+        end
+    end
+
+    if imported + updated == 0 then
+        Ashita.Chat.Echo(string.format('Nothing imported. %d line(s) were not valid timers.', skipped))
+        return
+    end
+
+    File.Save()
+    Timers.Dirty = false
+
+    Ashita.Chat.Echo(string.format('Imported %d new timer(s), updated %d, skipped %d.', imported, updated, skipped))
+end

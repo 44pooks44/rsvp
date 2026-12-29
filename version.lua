@@ -5,8 +5,8 @@ local http = require('socket.http')
 local json = require('json')
 
 local curatedReleaseList = { }
-local apiURL             = 'https://api.github.com/repos/RaraProjects/rsvp/releases'
-local mainBranchURL      = 'https://github.com/RaraProjects/rsvp/archive/refs/heads/main.zip'
+local apiURL             = 'https://api.github.com/repos/44pooks44/rsvp/releases'
+local mainBranchURL      = 'https://github.com/44pooks44/rsvp/archive/refs/heads/main.zip'
 local maxReleaseCount    = 3
 local versionDataPulled  = false
 local recentDownload     = nil

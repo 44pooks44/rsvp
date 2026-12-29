@@ -209,12 +209,11 @@ Inputs.ValidateTime = function()
         -- Hours will supercede meridiem. Meridiem only matters for values less than 13.
         -- If AM/PM is not entered for values less than 13 then we assume miliatry time.
         if hours == 12 then
-            if meridiem == '' then
-                meridiem = 'AM'
-            end
-
-            if meridiem == 'AM' then
-                hours = hours - 12
+            -- 12 AM is midnight. 12 PM, or 12 without AM/PM (24-hour time), is noon.
+            if meridiem == Inputs.Meridiem.AM then
+                hours = 0
+            else
+                meridiem = Inputs.Meridiem.PM
             end
 
         elseif hours <= 11 then

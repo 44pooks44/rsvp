@@ -25,7 +25,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 addon.author  = 'Metra'
 addon.name    = 'rsvp'
-addon.version = '2026-01-27'
+addon.version = '2026-12-29'
 
 Settings = require('settings')
 UI       = require('imgui')
@@ -55,6 +55,12 @@ Window.SetDrawMode()
 ashita.events.register('d3d_present', 'present_cb', function ()
     if not _Globals.Initialized then
         return nil
+    end
+
+    -- Save timer changes right away so a crash can't lose them. This writes once per change, not per frame.
+    if Timers.Dirty then
+        File.Save()
+        Timers.Dirty = false
     end
 
     if not Ashita.Player.IsLoggedIn() then
@@ -100,6 +106,9 @@ ashita.events.register('command', 'command_cb', function (e)
             end
 
             Timers.Start(name, minutes)
+
+        elseif arg == 'import' or arg == 'imp' then
+            File.Import()
         end
     end
 end)
