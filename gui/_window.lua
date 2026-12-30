@@ -30,6 +30,7 @@ Window.Draw.Modes =
     BETA   = 1,
 }
 Window.Draw.CurrentMode = Window.Draw.Modes.LEGACY
+Window.Draw.SharedScale = nil
 
 ------------------------------------------------------------------------------------------------------
 -- Returns the draw mode.
@@ -77,6 +78,7 @@ end
 
 ------------------------------------------------------------------------------------------------------
 -- Sets the window scaling for Ashita 4.2.0.1+.
+-- Every addon shares this scale, so call Window.RestoreScaling before UI.End() to put it back.
 ------------------------------------------------------------------------------------------------------
 ---@param scale? number
 ------------------------------------------------------------------------------------------------------
@@ -86,9 +88,21 @@ Window.SetScaling = function(scale)
             local style = UI.GetStyle()
 
             if style and style.FontScaleMain ~= nil then
+                Window.Draw.SharedScale = style.FontScaleMain
                 style.FontScaleMain = scale or RSVP.Config.Scale or 1
             end
         end
+    end
+end
+
+------------------------------------------------------------------------------------------------------
+-- Puts back the scale that was there before Window.SetScaling.
+-- Goes before UI.End() because that is when ImGui works out the font size for whatever is drawn next.
+------------------------------------------------------------------------------------------------------
+Window.RestoreScaling = function()
+    if Window.Draw.SharedScale ~= nil then
+        UI.GetStyle().FontScaleMain = Window.Draw.SharedScale
+        Window.Draw.SharedScale = nil
     end
 end
 

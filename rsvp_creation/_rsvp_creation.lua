@@ -156,9 +156,9 @@ Create.Display = function()
             Window.SetLegacyScaling(Config.GetScale())
         end
 
+        Window.RestoreScaling()
         UI.End()
 
-        Window.SetScaling(Config.GetScale())
         UI.PopStyleColor(1)
     end
 end
